@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-092600-433E-SidonMaximumGrowsByAtMostOneUnderSquareRootExtensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "64e66f5a3ed80e3a5990987a910ee98f47779af983af4486f9b5e90b6b3a9c25",
+      "source": {
+        "revision": "726f01ceede906abb594c802addcc1a6e113ca6f",
+        "path": "README.md",
+        "sha256": "8c250b5e3366c6213a13828976335d43b3fad8f4ff1a37951d773e73da323bb5",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some of my forgotten problems in number theory, section 2, printed page 38 (PDF page 6), equation (10) and its lead-in.",
+        "prior_credit": "Paul Erdős proposed the explicitly rounded square-root extension in 1992. In 1994 Erdős, Sárközy and Sós restated it in the final sentence of Problem 4, and Erdős gave the strict square-root range in equation (5) of his Mathematica Pannonica paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every sufficiently small fixed real $\\varepsilon>0$ there is a threshold $N_0$ such that every integer $N>N_0$ satisfies\n$$\nF\\bigl(N+\\lfloor\\varepsilon\\sqrt{N}\\rfloor\\bigr)\\le F(N)+1?\n$$",
+          "title": "Does the maximum Sidon set size eventually rise by at most one under square-root extensions? (Erdős Problem 155)",
+          "value": "This conjecture controls the local growth of the maximum Sidon set size on an interval extension whose length grows with the endpoint. A positive answer would imply the eventual bound for every fixed extension length."
+        },
+        "zh": {
+          "statement": "对每个固定且充分小的正实数 $\\varepsilon$，是否存在阈值 $N_0$，使每个满足 $N>N_0$ 的整数 $N$ 都有\n$$\nF\\bigl(N+\\lfloor\\varepsilon\\sqrt{N}\\rfloor\\bigr)\\le F(N)+1?\n$$",
+          "title": "区间延长平方根量级后，最大西东集的基数最终至多增加一吗？（埃尔德什第 155 题）",
+          "value": "这项猜想约束区间按端点的平方根量级延长时最大西东集的局部增长。若猜想成立，就能推出任意固定长度的延伸最终至多使最大基数增加一。"
+        }
+      }
+    }
+  }
 }
