@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $N\\in\\mathbb N$, let $F(N)$ be the maximum cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$.",
+      "id": "maximum-cardinality",
+      "lean_fragment": "let F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun S : Finset ℕ =>\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若一个集合中满足 $a\\le b$ 的所有二元组给出的和 $a+b$ 两两不同，则称它为西东集，其中允许 $a=b$。",
+      "id": "sidon-pairs",
+      "lean_fragment": "∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every sufficiently small fixed real $\\varepsilon>0$ there is a threshold $N_0$ such that every integer $N>N_0$ satisfies",
+      "id": "coefficient-and-threshold-en",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定且充分小的正实数 $\\varepsilon$，是否存在阈值 $N_0$，使每个满足 $N>N_0$ 的整数 $N$ 都有",
+      "id": "coefficient-and-threshold-zh",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $\\lfloor x\\rfloor$ denotes the greatest integer at most $x$.",
+      "id": "natural-floor",
+      "lean_fragment": "⌊ε * Real.sqrt (N : ℝ)⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F\\bigl(N+\\lfloor\\varepsilon\\sqrt{N}\\rfloor\\bigr)\\le F(N)+1?",
+      "id": "eventual-inequality",
+      "lean_fragment": "F (N + ⌊ε * Real.sqrt (N : ℝ)⌋₊) ≤ F N + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5406b95247a312c4f0702e50fc57c37d5e19945f",
+  "reading": {
+    "en": {
+      "contribution": "A proof would give one positive coefficient and an eventual bound of one extra element. A disproof would give arbitrarily large violations for every positive coefficient. The bound would also cover every fixed extension length.",
+      "credit": "Paul Erdős posed the rounded extension in his 1992 paper. Paul Erdős, András Sárközy and Vera T. Sós restated the square-root scale in 1994, and Erdős also described a strict square-root window that year.",
+      "motivation": "The question asks how quickly the largest Sidon subset can grow when an interval is lengthened by a small fixed multiple of the square root of its endpoint.",
+      "statement": "Is it true that for every sufficiently small fixed real $\\varepsilon>0$ there is a threshold $N_0$ such that every integer $N>N_0$ satisfies\n$$\nF\\bigl(N+\\lfloor\\varepsilon\\sqrt{N}\\rfloor\\bigr)\\le F(N)+1?\n$$",
+      "title": "Does the maximum Sidon set size eventually rise by at most one under square-root extensions? (Erdős Problem 155)"
+    },
+    "zh": {
+      "contribution": "证明会给出一个正系数，使最大基数最终至多增加一，并推出所有固定长度的扩展界。否证会给出每个正系数下任意远处的违例。",
+      "credit": "保罗·埃尔德什在 1992 年论文中提出带取整的扩展。1994 年，保罗·埃尔德什、安德拉什·沙尔科齐和维拉·T. 沙什重述了平方根量级。同年埃尔德什还给出了严格的平方根范围。",
+      "motivation": "这道题问区间按端点平方根的小固定倍数延长时，能选出的最大西东集增长得有多快。",
+      "statement": "对每个固定且充分小的正实数 $\\varepsilon$，是否存在阈值 $N_0$，使每个满足 $N>N_0$ 的整数 $N$ 都有\n$$\nF\\bigl(N+\\lfloor\\varepsilon\\sqrt{N}\\rfloor\\bigr)\\le F(N)+1?\n$$",
+      "title": "区间延长平方根量级后，最大西东集的基数最终至多增加一吗？（埃尔德什第 155 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-092600-433E-SidonMaximumGrowsByAtMostOneUnderSquareRootExtensions",
+  "review_scope": {
+    "boundary_cases": "空区间给 F(0)=0。N=N₀ 不受约束，N=N₀+1 是首个被约束的点。地板在小于 1 时为零，在整数处包含该整数。系数零不构成正向见证。",
+    "correspondence": {
+      "conclusion": "F 在延长后的端点取值至多比原端点大一。否证要求每个正系数和每个阈值之后都有至少增加二的端点。",
+      "correspondence": "若 c>0 见证最终上界，则对每个 0<ε≤c，地板和 F 的单调性将 c 的阈值传给 ε。若有 δ>0 使每个 0<ε<δ 各自最终成立，取 δ/2 得闭合声明。等价性支持两种证明方向。",
+      "definitions": "F 是自然数闭区间 {1,…,N} 的西东子集的最大基数。西东条件要求各无序二元组给出的和互异，二元组允许重复加数。有限幂集经筛选至少包含空集。",
+      "hypotheses": "ε 必须是固定正实数，N₀ 为自然数，N 在 N₀ 之后取值。正性与实平方根的非负性保证自然数地板等于通常的整数地板。",
+      "reviewer": "site-review-kQEcvhfqc3U4IsthLZmrBndRfyUD7zwFcuqNEH7Z6wg",
+      "scope": "固定增量第（9）式只要求每个固定 k 有自己的阈值。第（10）式成立可推出第（9）式。核对所列外部资料所得证据覆盖原问重述、固定增量的形式陈述及部分界，完整解答未获确认。",
+      "source_statement": "核对 1992 年《Some of my forgotten problems in number theory》第 2 节印本第 38 页第（10）式及引导句，按上一式的最终语境读作充分大 N。1994 年《On Sum Sets of Sidon Sets, I》第 12 节印本第 345 页问题 4 的末句重述平方根量级。"
+    },
+    "dependencies": "静态核对使用固定 Lean 目标和 Mathlib 运算的标准含义，以 KaTeX 0.19.1 严格模式核验固定双语文本。题仓必需 CI 和同一运行及尝试产物承担正式验收。",
+    "domains": "Lean 的 ε 为 ℝ，N₀、N、地板和基数为 ℕ。含自然数阈值的严格整数范围自动为正，区间两个端点均包含。",
+    "nonvacuity": "每个阈值后存在无穷多个自然数。每个固定正系数的地板增量最终无界。空集构成合法候选，单元素集在 N≥1 时也是合法候选。",
+    "preparer": "site-publication-5406b95247a312c4f0702e50fc57c37d5e19945f",
+    "reviewer": "site-review-kQEcvhfqc3U4IsthLZmrBndRfyUD7zwFcuqNEH7Z6wg",
+    "source_sha256": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6",
+    "target_digest": "64e66f5a3ed80e3a5990987a910ee98f47779af983af4486f9b5e90b6b3a9c25"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some of my forgotten problems in number theory, section 2, printed page 38 (PDF page 6), equation (10) and its lead-in.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the explicitly rounded square-root extension in 1992. In 1994 Erdős, Sárközy and Sós restated it in the final sentence of Problem 4, and Erdős gave the strict square-root range in equation (5) of his Mathematica Pannonica paper.",
+    "revision": "5406b95247a312c4f0702e50fc57c37d5e19945f",
+    "sha256": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6"
+  },
+  "source_digest": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6",
+  "sources": {
+    "README.md": {
+      "sha256": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun S : Finset ℕ =>\n    ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card\n∃ ε : ℝ, 0 < ε ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ < N →\n  F (N + ⌊ε * Real.sqrt (N : ℝ)⌋₊) ≤ F N + 1\n)\n",
+    "state": "preparing",
+    "target_digest": "64e66f5a3ed80e3a5990987a910ee98f47779af983af4486f9b5e90b6b3a9c25"
+  },
+  "target_id": "proposition"
+}

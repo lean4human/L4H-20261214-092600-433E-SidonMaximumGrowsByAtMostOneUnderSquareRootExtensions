@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 时闭区间为空，空集使 F(0)=0。N=1 时单元素集满足条件，故 F(1)=1。",
+      "clause": "maximum-cardinality",
+      "conclusion": "所得自然数 F(N) 由至少一个候选子集达到，且大于等于每个合格子集的基数。",
+      "definitions": "Finset.Icc 1 N 给出闭区间，powerset 枚举子集，filter 保留西东子集，sup 计算这些子集的自然数基数最大值。",
+      "dependencies": "这里依赖 Mathlib 的自然数闭区间、有限幂集、过滤和有限自然数上确界，以及候选集内的西东判据。",
+      "hypotheses": "基数取自同一个区间里的子集。候选集合有限，且空集满足西东条件，故取最大值所需的有限性和非空性始终成立。",
+      "nonvacuity": "每个 N≥1 都有含 1 的单元素候选。对 N≤M，旧区间中的每个候选也属于新区间，故 F(N)≤F(M)。",
+      "quantifiers": "对每个自然数 N 定义 F(N)，候选遍历含端点 1 和 N 的区间的全部子集。",
+      "scope_and_credit": "1992 年印本第 37 页取最大的 k，1994 年问题 4 明列区间 {1,…,N}。结合前者可确定这里的最大值含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换如 1+2 与 2+1 表示同一对。重复加数碰撞如 2+2=1+3 会排除集合 {1,2,3}。",
+      "clause": "sidon-pairs",
+      "conclusion": "排序代表的和是单射。反向地，由题面的单射性将任意两对排序，同和即得原对相同或互换。",
+      "definitions": "若两和相等，Lean 只准两对各位置相同或交换后相同。给两对各自排序后，这两个分支都表示同一有序代表。",
+      "dependencies": "正反转写依赖自然数全序可对二元组排序，以及加法交换律保持和。",
+      "hypotheses": "四个加数都在 S 内，且只有 a+b=c+d 时才要求相应的配对相同。每一对内部允许相等。",
+      "nonvacuity": "集合 {1,2} 的三种无序对给出 2、3、4，全部合格。双对角项无需加互异假设。",
+      "quantifiers": "对属于同一 S 的 a、b、c、d 全称量化，成员量词允许同一元素占据两个位置。",
+      "scope_and_credit": "1994 年《On Sum Sets of Sidon Sets, I》印本第 329 页摘要写 a≤a′，直接确认包含重复加数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格的小系数范围可取 δ=c，反向选 δ/2 保证落在范围内。零系数会使增量恒零，显式正性将它排除。",
+      "clause": "coefficient-and-threshold-en",
+      "conclusion": "若 P(c) 成立，所有 0<ε≤c 都服从 c 的同一阈值。若对某 δ>0 所有 0<ε<δ 都成立，取 c=δ/2 得到 Lean 见证。",
+      "definitions": "记 P(ε) 为内层的最终不等式。因实平方根非负、地板单调、F 随区间端点单调，P 在正系数上向下封闭。",
+      "dependencies": "等价证明只用非负乘法保序、地板保序、有限区间包含和 F 的保序性，无需该猜想有已知解答。",
+      "hypotheses": "固定见证 c>0 后，对任意 0<ε≤c 和 N>N₀(c)，有 ε√N≤c√N。将这个序关系传给地板和区间端点。",
+      "nonvacuity": "δ>0 保证至少有一项可选，有限阈值之后总有自然数。任何固定正系数乘 √N 都随 N 无界。",
+      "quantifiers": "英文读作存在 δ>0，使所有 0<ε<δ 各自存在自然数阈值 N₀，此后所有 N 均满足不等式。Lean 写存在一个 ε>0 和其阈值。",
+      "scope_and_credit": "1992 年第（10）式引导句写 ‘if ε is sufficiently small’。逐个系数的读法与存在正系数的写法由上述推导精确连接。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=N₀ 时没有义务，N=N₀+1 是首个受约束点。N₀=0 时从 N=1 开始，符合两种语言。",
+      "clause": "coefficient-and-threshold-zh",
+      "conclusion": "Lean 见证的有效阈值通过 F 的单调性传给所有更小的正系数。中文版给出一段非空正系数范围，从中取一个见证即可。",
+      "definitions": "中文假设给 N₀ 自然数类型，Lean 的 N₀ 与 N 都是 ℕ，系数 ε 的类型是实数。",
+      "dependencies": "整数范围与自然数范围的对应只用 N₀≥0。系数范围的互推再用根号、地板和最大基数的单调性。",
+      "hypotheses": "正性条件是 0<ε。最终条件是 N₀<N。题面所称整数满足 N>N₀ 时必为正整数，与 Lean 自然数范围对应。",
+      "nonvacuity": "任给 N₀ 可取 N₀+1，严格阈值永远有后继点。把 ε 随 N 缩小会改变绑定次序，而题面固定 ε。",
+      "quantifiers": "中文版把系数固定在阈值和 N 之前。阈值可依赖系数，固定该阈值后必须对其后的每个 N 成立。",
+      "scope_and_credit": "两种语言刻画的是 1992 年第（10）式的最终平方根扩展，固定 k 的第（9）式另有量词和清单登记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0≤ε√N<1 时自然数地板为 0。若 ε√N 恰为整数 m，增量恰为 m。N=0 时乘积也是 0。",
+      "clause": "natural-floor",
+      "conclusion": "Lean 端点正是 N 加上不超过 ε√N 的最大整数，整个扩展区间为闭区间，包含新的右端点。",
+      "definitions": "⌊x⌋₊ 是 Mathlib 的自然数地板。对 x≥0，其自然数值与通常整数地板一致，可直接用作端点增量。",
+      "dependencies": "对应关系依赖自然数到实数的转换、Real.sqrt 非负性，以及自然数地板在非负输入上的通常含义。",
+      "hypotheses": "N 转成实数后非负，Real.sqrt 的值非负，故正实数 ε 乘该平方根得到非负的地板输入。",
+      "nonvacuity": "每个固定 ε>0 都有充分大的 N 使 ε√N≥2，地板允许实际延长至少两个整数位置。",
+      "quantifiers": "对见证 ε>0 和每个自然数 N，先将 N 转成实数开平方，再对实数乘积取自然数地板。",
+      "scope_and_credit": "用 1992 年第（10）式的方括号固定取整。1994 年三人论文末句省略取整，埃尔德什另一篇 1994 年论文采用严格窗口。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于 F(N)+1 仍满足约束。地板为零时两端使用同一区间，增量为一时删掉新端点即可使最大基数至多降低一。",
+      "clause": "eventual-inequality",
+      "conclusion": "wishpool_solution 证明该上界最终成立并给出正系数见证。wishpool_disproof 证明同一闭合命题的否定，违例等价于延长后的最大基数至少为 F(N)+2。",
+      "definitions": "同一个 F 在原端点和延长端点各取一次，右侧在原最大自然数基数上加一。",
+      "dependencies": "否定的量词展开依赖经典逻辑和自然数全序。证明或否证须按题仓 CI 的同一固定修订和同次运行的必需产物验收。",
+      "hypotheses": "要满足 Lean 正向声明，选定的系数必须为正且测试端点超过所配的阈值。否证时反例端点可以依赖 ε 和 N₀。",
+      "nonvacuity": "有限个反例可被一个更大阈值越过，某个单独正系数的反例也不能排除更小的见证。否证需要每个正系数下任意远都有反例。",
+      "quantifiers": "同一 ε 和 N₀ 见证之后，对每个 N>N₀ 比较两端。否证逻辑展开后为每个 ε>0、每个 N₀，存在某个 N>N₀ 违反上界。",
+      "scope_and_credit": "平方根命题若成立，固定 k 时选 N>(k/ε)² 且超过原阈值，由单调性得第（9）式。该可推结论与外部部分上界均有独立范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee93133f6607460af9ee0fb59bb360c4a42e8f3098f4a511dc0393b6d05849da",
+  "repository": "lean4human/L4H-20261214-092600-433E-SidonMaximumGrowsByAtMostOneUnderSquareRootExtensions",
+  "reviewer_operation": "site-review-kQEcvhfqc3U4IsthLZmrBndRfyUD7zwFcuqNEH7Z6wg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "预检登记 1107-024 锚定固定 k 的第（9）式，并明确将第（10）式列作单独子问。workers/1107-024 路径缺失，沿登记与逐题实现回执回到两份固定原刊。文件哈希与登记吻合。1992 年印本第 37 页定义最大基数，第 38 页第（10）式写带方括号的平方根扩展，引导句要求足够小的 ε，紧随第（9）式的充分大 n 语境，后文称两式均未能解决。1994 年 Erdős、Sárközy、Sós 论文印本第 329 页摘要确认允许相同加数，第 345 页问题 4 明列 {1,…,N}，末句只说以 εN¹ᐟ² 代 k，前文的 maximal 与 1992 年最大基数定义及目录说明合读。独立的 Mathematica Pannonica 1994 年印本第 264 页第（5）式写 t<ε√n，固定 PDF 字节哈希与回执相符。地板式若以 c>0 成立，窗口内每个非负整数 t≤⌊c√N⌋，故同一阈值适用。严格窗口若以 c>0 成立，改取 c/2 则在 N>0 时有 ⌊(c/2)√N⌋<c√N；整数边界也得到覆盖。若将窗口理解为所有 N，可将系数缩至不超过 1/√(N₀+1)，使阈值前无正整数 t 落在严格窗口。Bloom 的第 155 题目录正文是固定增量，平方根尺度见附注。所核固定 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 声明含 sorry，平方根尺度仅为 TODO。Weisenberg 的部分界允许增加 g(k)，当 k≥3 时以 {1,2} 与 {1,3} 可见 g(k)≥2。Carter、Hunter 与 O’Bryant 给出通过直径控制单个最大基数的上界。核对范围内没有完整外部解答或可作为本题解答验收的固定证明、否证及其许可证。归功限于已核的 1992 年原问和 1994 年重述，最早提出时间另无证据。加法数论和加法组合学描述研究对象，研究论文、猜想和 Erdős 问题标签分别对应出处、命题记载方式和清单。管理正文与预览的七条引文核心字段一致，正文还提供原始出处角色、归功和翻译元数据。冻结修订为第 3 版，管理响应的发布目录与两份 Git 坐标同指固定提交，Target.lean 的 SHA-256 与 targetDigest 匹配。双语题面、假设及来源与管理正文逐字相符。KaTeX 0.19.1 严格模式渲染通过英文 14 处、中文 15 处公式。验收仍以题仓固定提交及同一运行编号和尝试次数的必需 CI 结论与产物为准，本次证据为原刊、静态对照和渲染。",
+  "source_digest": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6",
+  "target_id": "proposition"
+}
