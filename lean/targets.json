@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "64e66f5a3ed80e3a5990987a910ee98f47779af983af4486f9b5e90b6b3a9c25",
-      "source": {
-        "revision": "5406b95247a312c4f0702e50fc57c37d5e19945f",
-        "path": "README.md",
-        "sha256": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some of my forgotten problems in number theory, section 2, printed page 38 (PDF page 6), equation (10) and its lead-in.",
-        "prior_credit": "Paul Erdős proposed the explicitly rounded square-root extension in 1992. In 1994 Erdős, Sárközy and Sós restated it in the final sentence of Problem 4, and Erdős gave the strict square-root range in equation (5) of his Mathematica Pannonica paper."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every sufficiently small fixed real $\\varepsilon>0$ there is a threshold $N_0$ such that every integer $N>N_0$ satisfies\n$$\nF\\bigl(N+\\lfloor\\varepsilon\\sqrt{N}\\rfloor\\bigr)\\le F(N)+1?\n$$",
@@ -35,7 +23,43 @@
           "title": "区间延长平方根量级后，最大西东集的基数最终至多增加一吗？（埃尔德什第 155 题）",
           "value": "这项猜想约束区间按端点的平方根量级延长时最大西东集的局部增长。若猜想成立，就能推出任意固定长度的延伸最终至多使最大基数增加一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空区间给 F(0)=0。N=N₀ 不受约束，N=N₀+1 是首个被约束的点。地板在小于 1 时为零，在整数处包含该整数。系数零不构成正向见证。",
+        "correspondence": {
+          "conclusion": "F 在延长后的端点取值至多比原端点大一。否证要求每个正系数和每个阈值之后都有至少增加二的端点。",
+          "correspondence": "若 c>0 见证最终上界，则对每个 0<ε≤c，地板和 F 的单调性将 c 的阈值传给 ε。若有 δ>0 使每个 0<ε<δ 各自最终成立，取 δ/2 得闭合声明。等价性支持两种证明方向。",
+          "definitions": "F 是自然数闭区间 {1,…,N} 的西东子集的最大基数。西东条件要求各无序二元组给出的和互异，二元组允许重复加数。有限幂集经筛选至少包含空集。",
+          "hypotheses": "ε 必须是固定正实数，N₀ 为自然数，N 在 N₀ 之后取值。正性与实平方根的非负性保证自然数地板等于通常的整数地板。",
+          "reviewer": "site-review-kQEcvhfqc3U4IsthLZmrBndRfyUD7zwFcuqNEH7Z6wg",
+          "scope": "固定增量第（9）式只要求每个固定 k 有自己的阈值。第（10）式成立可推出第（9）式。核对所列外部资料所得证据覆盖原问重述、固定增量的形式陈述及部分界，完整解答未获确认。",
+          "source_statement": "核对 1992 年《Some of my forgotten problems in number theory》第 2 节印本第 38 页第（10）式及引导句，按上一式的最终语境读作充分大 N。1994 年《On Sum Sets of Sidon Sets, I》第 12 节印本第 345 页问题 4 的末句重述平方根量级。"
+        },
+        "dependencies": "静态核对使用固定 Lean 目标和 Mathlib 运算的标准含义，以 KaTeX 0.19.1 严格模式核验固定双语文本。题仓必需 CI 和同一运行及尝试产物承担正式验收。",
+        "domains": "Lean 的 ε 为 ℝ，N₀、N、地板和基数为 ℕ。含自然数阈值的严格整数范围自动为正，区间两个端点均包含。",
+        "evidence": {
+          "audit_sha256": "8bc9ca11c2d77b300b3aab4266bbb258cd5558b793f6f038d988b00456b2f467",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee93133f6607460af9ee0fb59bb360c4a42e8f3098f4a511dc0393b6d05849da"
+        },
+        "nonvacuity": "每个阈值后存在无穷多个自然数。每个固定正系数的地板增量最终无界。空集构成合法候选，单元素集在 N≥1 时也是合法候选。",
+        "preparer": "site-publication-5406b95247a312c4f0702e50fc57c37d5e19945f",
+        "reviewer": "site-review-kQEcvhfqc3U4IsthLZmrBndRfyUD7zwFcuqNEH7Z6wg",
+        "source_sha256": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6",
+        "target_digest": "64e66f5a3ed80e3a5990987a910ee98f47779af983af4486f9b5e90b6b3a9c25"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some of my forgotten problems in number theory, section 2, printed page 38 (PDF page 6), equation (10) and its lead-in.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the explicitly rounded square-root extension in 1992. In 1994 Erdős, Sárközy and Sós restated it in the final sentence of Problem 4, and Erdős gave the strict square-root range in equation (5) of his Mathematica Pannonica paper.",
+        "revision": "5406b95247a312c4f0702e50fc57c37d5e19945f",
+        "sha256": "32ed199dbb14ea7875602c6b507856e4ae396745b57c158334d21d40a1cceeb6"
+      },
+      "state": "ready",
+      "target_digest": "64e66f5a3ed80e3a5990987a910ee98f47779af983af4486f9b5e90b6b3a9c25"
     }
   }
 }
